@@ -45,3 +45,6 @@ desktop.ini
 
 # Local Netlify folder
 .netlify
+
+# rendered videos (large artifacts, not for git)
+nvidia-video/video/
