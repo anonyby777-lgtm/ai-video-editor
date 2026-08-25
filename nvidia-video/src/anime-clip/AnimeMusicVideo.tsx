@@ -48,11 +48,12 @@ const SceneVisual: React.FC<{ scene: AnimeScene }> = ({ scene }) => {
 const Lyrics: React.FC = () => {
   const frame = useCurrentFrame(); const time = frame / 30;
   const line = LYRICS.find((item) => time >= item.start && time < item.end);
-  if (!line) return null;
+  if (!line || (!line.original && !line.portuguese)) return null;
   const opacity = interpolate(time, [line.start, line.start + .25, line.end - .25, line.end], [0, 1, 1, 0], { extrapolateLeft:"clamp", extrapolateRight:"clamp" });
-  return <div style={{ position:"absolute", bottom:54, left:"8%", right:"8%", zIndex:10, opacity, textAlign:"center", textShadow:"0 3px 9px rgba(0,0,0,.92)" }}>
-    <div style={{ color:"white", fontFamily:cinzel, fontWeight:700, fontSize:42, letterSpacing:1.2, lineHeight:1.2, textTransform:"uppercase", filter:"drop-shadow(0 0 5px rgba(255,255,255,.14))" }}>{line.original}</div>
-    {line.portuguese && <div style={{ color:"#f5e8bf", fontFamily: bebas, fontSize:31, letterSpacing:1.4, lineHeight:1.15, marginTop:7, textTransform:"uppercase" }}>{line.portuguese}</div>}
+  const rise = interpolate(time, [line.start, line.start + .3], [10, 0], { extrapolateLeft:"clamp", extrapolateRight:"clamp" });
+  return <div style={{ position:"absolute", bottom:64, left:"7%", right:"7%", zIndex:10, opacity, transform:`translateY(${rise}px)`, textAlign:"center", textShadow:"0 3px 10px rgba(0,0,0,.92)" }}>
+    {line.original && <div style={{ color:"white", fontFamily:cinzel, fontWeight:700, fontSize:42, letterSpacing:1.2, lineHeight:1.2, textTransform:"uppercase", filter:"drop-shadow(0 0 5px rgba(255,255,255,.14))" }}>{line.original}</div>}
+    <div style={{ color: line.original ? "#f5e8bf" : "white", fontFamily: line.original ? bebas : bebas, fontSize: line.original ? 31 : 44, letterSpacing: line.original ? 1.4 : 2.2, lineHeight:1.15, marginTop: line.original ? 7 : 0, textTransform:"uppercase", filter:"drop-shadow(0 2px 6px rgba(0,0,0,.55))" }}>{line.portuguese}</div>
   </div>;
 };
 

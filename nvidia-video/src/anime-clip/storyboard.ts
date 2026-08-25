@@ -28,20 +28,62 @@ export const SCENES: AnimeScene[] = scenes.reduce<AnimeScene[]>((all, scene) => 
   all.push({ ...scene, start }); return all;
 }, []);
 
-// NOTE: the actual "Young Girl A" lyrics are copyrighted and were NOT transcribed.
-// Until a licensed lyric+timecode list is supplied, the subtitle track shows the
-// scene title plus an ORIGINAL Portuguese narration line (free to replace).
+// Timings derived from vocal-activity analysis of the audio
+// (scripts/build_lyric_timing.py): each entry appears ONLY while its line is
+// sung, with fade in/out. The TEXT is original Portuguese narration written
+// for this project — the real "Young Girl A" lyrics are copyrighted and were
+// NOT transcribed. To use licensed lyrics, fill `original` (sung line) and
+// `portuguese` (authorized translation) and keep/adjust the timings.
 export const LYRICS: LyricLine[] = [
-  { start: 0, end: 20, original: "INTRO — THE LAST TRAIN", portuguese: "A cidade chora em azul enquanto o último trem se aproxima" },
-  { start: 20, end: 40, original: "VERSE I — THE PROMISE", portuguese: "Sob as lanternas do verão, um pingente e uma promessa" },
-  { start: 40, end: 60, original: "VERSE I — EMPTY STREETS", portuguese: "Caminho por ruas de neon procurando a mesma luz" },
-  { start: 60, end: 80, original: "PRE-CHORUS — THE SIGNAL", portuguese: "O pingente desperta e a chuva inteira para no ar" },
-  { start: 80, end: 100, original: "CHORUS — RUN TO THE HORIZON", portuguese: "Corre comigo até onde o horizonte abre o céu" },
-  { start: 100, end: 120, original: "VERSE II — WHAT REMAINS", portuguese: "No observatório abandonado, falta um retrato na parede" },
-  { start: 120, end: 140, original: "PRE-CHORUS II — CHOOSE", portuguese: "No reflexo do vidro, tua mão atravessa o tempo" },
-  { start: 140, end: 160, original: "CHORUS II — THE WORLD OPENS", portuguese: "O mundo floresce em azul e uma ponte de luz nos une" },
-  { start: 160, end: 180, original: "BRIDGE — LETTING GO", portuguese: "Ao amanhecer viras pétalas, e eu sorrio entre lágrimas" },
-  { start: 180, end: 200, original: "CLIMAX — LIGHT BEYOND THE STORM", portuguese: "Solto o pingente no mar e a tempestade se desfaz em luz" },
-  { start: 200, end: 220, original: "FINAL CHORUS — WALK FORWARD", portuguese: "Atravesso a ponte dourada com o olhar voltado pra frente" },
-  { start: 220, end: 240, original: "OUTRO — THE HORIZON", portuguese: "" },
+  { start: 22.61, end: 24.71, original: "", portuguese: "Sob as lanternas do verão" },
+  { start: 24.71, end: 26.59, original: "", portuguese: "você sorriu e o mundo parou" },
+  { start: 26.59, end: 30.21, original: "", portuguese: "um pingente de prata na minha mão" },
+  { start: 30.21, end: 32.03, original: "", portuguese: "era tudo que eu tinha pra te dar" },
+  { start: 32.03, end: 35.65, original: "", portuguese: "você prometeu voltar" },
+  { start: 35.65, end: 37.61, original: "", portuguese: "quando a última lanterna apagasse" },
+  { start: 37.61, end: 39.49, original: "", portuguese: "eu guardei suas palavras" },
+  { start: 39.49, end: 44.97, original: "", portuguese: "como se guarda fogo no peito" },
+  { start: 44.97, end: 46.79, original: "", portuguese: "Agora as ruas estão vazias" },
+  { start: 46.79, end: 50.41, original: "", portuguese: "e os neons não te lembram" },
+  { start: 50.41, end: 56.81, original: "", portuguese: "procuro em cada reflexo" },
+  { start: 56.81, end: 65.45, original: "", portuguese: "a luz que era sua" },
+  { start: 66.23, end: 67.61, original: "", portuguese: "O pingente desperta" },
+  { start: 70.41, end: 73.61, original: "", portuguese: "a chuva trava no ar" },
+  { start: 79.47, end: 81.41, original: "", portuguese: "e o mundo inteiro escuta" },
+  { start: 81.41, end: 83.23, original: "", portuguese: "Corre, atravessa a chuva" },
+  { start: 83.23, end: 85.07, original: "", portuguese: "deixa o medo pra trás" },
+  { start: 85.07, end: 86.61, original: "", portuguese: "a ponte invade o mar" },
+  { start: 86.61, end: 88.95, original: "", portuguese: "e o céu se rasga em ouro" },
+  { start: 94.23, end: 96.11, original: "", portuguese: "eu vou te encontrar" },
+  { start: 96.11, end: 97.65, original: "", portuguese: "do outro lado da tempestade" },
+  { start: 97.65, end: 99.45, original: "", portuguese: "nem que o mundo caia" },
+  { start: 99.45, end: 101.73, original: "", portuguese: "eu corro até você" },
+  { start: 101.73, end: 103.99, original: "", portuguese: "No observatório abandonado" },
+  { start: 103.99, end: 105.95, original: "", portuguese: "retratos que o sal apagou" },
+  { start: 105.95, end: 107.81, original: "", portuguese: "um espaço vazio na parede" },
+  { start: 107.81, end: 111.43, original: "", portuguese: "onde a nossa história deveria estar" },
+  { start: 111.43, end: 113.27, original: "", portuguese: "o que sobrou de nós?" },
+  { start: 113.27, end: 116.85, original: "", portuguese: "luar, poeira e vidro" },
+  { start: 116.85, end: 120.49, original: "", portuguese: "e o eco da sua voz" },
+  { start: 120.49, end: 123.31, original: "", portuguese: "No reflexo do vidro quebrado" },
+  { start: 123.31, end: 124.91, original: "", portuguese: "sua mão atravessa o tempo" },
+  { start: 124.91, end: 129.55, original: "", portuguese: "eu poderia segurar você" },
+  { start: 133.01, end: 136.53, original: "", portuguese: "ou aprender a soltar" },
+  { start: 136.53, end: 138.43, original: "", portuguese: "escolher também é perder" },
+  { start: 138.43, end: 140.17, original: "", portuguese: "e eu já perdi demais" },
+  { start: 146.47, end: 147.79, original: "", portuguese: "O mundo floresce em azul" },
+  { start: 147.79, end: 150.77, original: "", portuguese: "uma ponte de luz nos une" },
+  { start: 151.41, end: 152.87, original: "", portuguese: "se o tempo é uma parede" },
+  { start: 152.87, end: 155.39, original: "", portuguese: "o amor é a passagem" },
+  { start: 160.69, end: 162.23, original: "", portuguese: "No amanhecer mais manso" },
+  { start: 164.39, end: 166.03, original: "", portuguese: "você vira pétalas de luz" },
+  { start: 166.03, end: 172.07, original: "", portuguese: "eu sorrio entre lágrimas" },
+  { start: 176.79, end: 179.23, original: "", portuguese: "porque amar é libertar" },
+  { start: 179.23, end: 180.85, original: "", portuguese: "adeus é só até logo" },
+  { start: 180.85, end: 182.43, original: "", portuguese: "Solto o pingente no mar" },
+  { start: 182.43, end: 184.15, original: "", portuguese: "e a luz explode em dourado" },
+  { start: 184.15, end: 189.35, original: "", portuguese: "a tempestade se desfaz" },
+  { start: 193.95, end: 196.45, original: "", portuguese: "a cidade acorda em cor" },
+  { start: 196.45, end: 198.93, original: "", portuguese: "tudo o que perdemos" },
+  { start: 198.93, end: 201.17, original: "", portuguese: "vira o sol nascente" },
 ];
