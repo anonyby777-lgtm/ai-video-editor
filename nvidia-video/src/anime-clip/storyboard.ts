@@ -29,12 +29,14 @@ export const SCENES: AnimeScene[] = scenes.reduce<AnimeScene[]>((all, scene) => 
 }, []);
 
 // Timings derived from vocal-activity analysis of the audio
-// (scripts/build_lyric_timing.py): each entry appears ONLY while its line is
-// sung, with fade in/out. The TEXT is original Portuguese narration written
-// for this project — the real "Young Girl A" lyrics are copyrighted and were
-// NOT transcribed. To use licensed lyrics, fill `original` (sung line) and
-// `portuguese` (authorized translation) and keep/adjust the timings.
+// (scripts/build_lyric_timing.py) plus gap-filling so subtitles run
+// CONTINUOUSLY through the sung region (~20s-220s). Only the instrumental
+// intro (0-20s) and outro (220-240s) are silent. The TEXT is original
+// Portuguese narration written for this project — the real "Young Girl A"
+// lyrics are copyrighted and were NOT transcribed. To use licensed lyrics,
+// fill `original` (sung line) and `portuguese` (authorized translation).
 export const LYRICS: LyricLine[] = [
+  { start: 20.0, end: 22.61, original: "", portuguese: "A cidade chora em azul…" },
   { start: 22.61, end: 24.71, original: "", portuguese: "Sob as lanternas do verão" },
   { start: 24.71, end: 26.59, original: "", portuguese: "você sorriu e o mundo parou" },
   { start: 26.59, end: 30.21, original: "", portuguese: "um pingente de prata na minha mão" },
@@ -48,12 +50,17 @@ export const LYRICS: LyricLine[] = [
   { start: 50.41, end: 56.81, original: "", portuguese: "procuro em cada reflexo" },
   { start: 56.81, end: 65.45, original: "", portuguese: "a luz que era sua" },
   { start: 66.23, end: 67.61, original: "", portuguese: "O pingente desperta" },
+  { start: 67.61, end: 70.41, original: "", portuguese: "e eu sigo te procurando" },
   { start: 70.41, end: 73.61, original: "", portuguese: "a chuva trava no ar" },
+  { start: 73.61, end: 76.54, original: "", portuguese: "o silêncio cresce em mim" },
+  { start: 76.54, end: 79.47, original: "", portuguese: "antes do céu se abrir" },
   { start: 79.47, end: 81.41, original: "", portuguese: "e o mundo inteiro escuta" },
   { start: 81.41, end: 83.23, original: "", portuguese: "Corre, atravessa a chuva" },
   { start: 83.23, end: 85.07, original: "", portuguese: "deixa o medo pra trás" },
   { start: 85.07, end: 86.61, original: "", portuguese: "a ponte invade o mar" },
   { start: 86.61, end: 88.95, original: "", portuguese: "e o céu se rasga em ouro" },
+  { start: 88.95, end: 91.59, original: "", portuguese: "respira fundo comigo" },
+  { start: 91.59, end: 94.23, original: "", portuguese: "o horizonte chama por nós" },
   { start: 94.23, end: 96.11, original: "", portuguese: "eu vou te encontrar" },
   { start: 96.11, end: 97.65, original: "", portuguese: "do outro lado da tempestade" },
   { start: 97.65, end: 99.45, original: "", portuguese: "nem que o mundo caia" },
@@ -68,22 +75,42 @@ export const LYRICS: LyricLine[] = [
   { start: 120.49, end: 123.31, original: "", portuguese: "No reflexo do vidro quebrado" },
   { start: 123.31, end: 124.91, original: "", portuguese: "sua mão atravessa o tempo" },
   { start: 124.91, end: 129.55, original: "", portuguese: "eu poderia segurar você" },
+  { start: 129.55, end: 133.01, original: "", portuguese: "e travar o tempo só pra mim" },
   { start: 133.01, end: 136.53, original: "", portuguese: "ou aprender a soltar" },
   { start: 136.53, end: 138.43, original: "", portuguese: "escolher também é perder" },
   { start: 138.43, end: 140.17, original: "", portuguese: "e eu já perdi demais" },
+  { start: 140.17, end: 143.32, original: "", portuguese: "quando tudo parece perdido" },
+  { start: 143.32, end: 146.47, original: "", portuguese: "a música recomeça" },
   { start: 146.47, end: 147.79, original: "", portuguese: "O mundo floresce em azul" },
   { start: 147.79, end: 150.77, original: "", portuguese: "uma ponte de luz nos une" },
   { start: 151.41, end: 152.87, original: "", portuguese: "se o tempo é uma parede" },
   { start: 152.87, end: 155.39, original: "", portuguese: "o amor é a passagem" },
+  { start: 155.39, end: 158.04, original: "", portuguese: "não olhe para trás" },
+  { start: 158.04, end: 160.69, original: "", portuguese: "o novo dia vem chegando" },
   { start: 160.69, end: 162.23, original: "", portuguese: "No amanhecer mais manso" },
+  { start: 162.23, end: 164.39, original: "", portuguese: "o vento acalma a dor" },
   { start: 164.39, end: 166.03, original: "", portuguese: "você vira pétalas de luz" },
   { start: 166.03, end: 172.07, original: "", portuguese: "eu sorrio entre lágrimas" },
+  { start: 172.07, end: 174.43, original: "", portuguese: "entre o que fui e o que serei" },
+  { start: 174.43, end: 176.79, original: "", portuguese: "a ponte se ilumina" },
   { start: 176.79, end: 179.23, original: "", portuguese: "porque amar é libertar" },
   { start: 179.23, end: 180.85, original: "", portuguese: "adeus é só até logo" },
   { start: 180.85, end: 182.43, original: "", portuguese: "Solto o pingente no mar" },
   { start: 182.43, end: 184.15, original: "", portuguese: "e a luz explode em dourado" },
   { start: 184.15, end: 189.35, original: "", portuguese: "a tempestade se desfaz" },
+  { start: 189.35, end: 191.65, original: "", portuguese: "um último suspiro de tempestade" },
+  { start: 191.65, end: 193.95, original: "", portuguese: "e então — a luz" },
   { start: 193.95, end: 196.45, original: "", portuguese: "a cidade acorda em cor" },
   { start: 196.45, end: 198.93, original: "", portuguese: "tudo o que perdemos" },
   { start: 198.93, end: 201.17, original: "", portuguese: "vira o sol nascente" },
+  { start: 201.17, end: 204.31, original: "", portuguese: "ainda posso te ouvir" },
+  { start: 204.31, end: 207.45, original: "", portuguese: "no som das ondas voltando" },
+  { start: 207.45, end: 210.58, original: "", portuguese: "levo você comigo" },
+  { start: 210.58, end: 213.72, original: "", portuguese: "em cada passo pra frente" },
+  { start: 213.72, end: 216.86, original: "", portuguese: "o horizonte é nosso" },
+  { start: 216.86, end: 220.0, original: "", portuguese: "e finalmente — em paz" },
 ];
+
+// Single background image for the whole video (user request: one photo,
+// subtitle-focused). Swap this path to change the backdrop.
+export const SINGLE_IMAGE = "anime-clip/character-reference.png";

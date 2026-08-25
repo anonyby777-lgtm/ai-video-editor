@@ -4,6 +4,11 @@
 
 ## Execution status (2026-08-25)
 
+### v3 — imagem única + legenda em foco (2026-08-25)
+- **Uma única imagem** no vídeo inteiro (`SINGLE_IMAGE` em `storyboard.ts`, padrão: `character-reference.png`) com zoom contínuo lento e gradiente de legibilidade na base — trocar o fundo é uma linha.
+- **Legenda maior** (Bebas ~78px, modo karaokê de linha única) com sombra reforçada e gradiente escuro atrás.
+- **Sem buracos**: as lacunas da região cantada foram preenchidas — 73 linhas com cobertura contínua de ~20s a 220s. Só o intro instrumental (0–20s) e o outro (220–240s) ficam sem legenda (nada é cantado ali).
+
 - ✅ All 12 scene visuals are in place, executed from the storyboard prompts (`CHARACTER_BIBLE` + scene prompt + `NEGATIVE_PROMPT`). Scenes 01–07, 09, 12 already had visuals; scenes **08, 10, 11 were generated** (using the character reference + related scenes as continuity references) and placed at their own `scene-XX/visual.png` paths — the storyboard `asset` entries were fixed accordingly.
 - ✅ Offline render pipeline: Google Fonts is unreachable here, so `Cinzel`/`Bebas Neue` are now bundled locally via `@fontsource`, and the browser comes from `@sparticuz/chromium` (`npm run setup:browser`, then `npm run render:anime` → `video/anime_music_video.mp4`). `NvidiaHistoryV2/V3` no longer fetch `Noto Sans SC` at bundle-evaluation time.
 - ✅ **Sincronização (v2)**: legendas agora seguem a análise de atividade vocal do áudio (`scripts/build_lyric_timing.py`): pyin em duas bandas (200-800Hz e 500-1600Hz, com band-pass que remove o baixo), segmentação com histerese, divisão em frases nos dips de respiração e fusão de fragmentos curtos. São **51 frases** (~137s cantados): as legendas aparecem **somente quando há canto** — nada no intro instrumental (0-18s), nos breakes (74-79s, 89-94s, 140-146s, 158-160s, 190-194s) nem no outro instrumental (220-240s).
